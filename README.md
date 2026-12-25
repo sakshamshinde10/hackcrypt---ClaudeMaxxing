@@ -15,7 +15,7 @@ npm run dev      # http://localhost:5173
 
 ```bash
 npm test         # triage, queue and staff workflow tests
-npm run build    # type-check and production build in dist/
+npm run build    # production build in dist/
 ```
 
 No API keys, database or backend are needed. Data is kept in the browser's LocalStorage.
@@ -33,7 +33,7 @@ No API keys, database or backend are needed. Data is kept in the browser's Local
 
 **Demo sign-in:** use *Continue with Demo Account*, or `demo@triage.ai` / `demo1234`. This only sets a flag in the browser. It is not security.
 
-**Before presenting:** set `CONTACT_EMAIL` in `src/data/site.ts` so the contact form can open an email app. While it is empty, the form says nothing was sent and offers the text to copy.
+**Before presenting:** set `CONTACT_EMAIL` in `src/data/site.js` so the contact form can open an email app. While it is empty, the form says nothing was sent and offers the text to copy.
 
 ## Demonstration guide (about 4 minutes)
 
@@ -57,7 +57,7 @@ Voice input works best in Chrome or Edge with an internet connection. Allow the 
 
 | Area | In this prototype | For production |
 |---|---|---|
-| Symptom extraction | Phrase list in English, Hindi, Marathi and some romanised text. Not AI; it misses many phrasings, and unrecognised input goes to staff. | An AI or NLP provider behind `ExtractionProvider` |
+| Symptom extraction | Phrase list in English, Hindi, Marathi and some romanised text. Not AI; it misses many phrasings, and unrecognised input goes to staff. | An AI or NLP provider assigned to `extractionProvider` in `src/services/extraction.js` |
 | Triage rules | Illustrative, not reviewed by clinicians | Clinician-authored and validated rules |
 | Storage and sync | LocalStorage; tabs in the same browser stay in step | Node, Express, MongoDB, Socket.IO |
 | Security | None: sign-in is simulated, with no roles or encryption. The patient screen can open any token. | Authentication, role-based access, per-patient links, encryption, server-side audit log |
@@ -79,11 +79,11 @@ A long wait shows a recheck reminder. It never moves anyone above an emergency.
 
 ```
 src/
-  services/    extraction.ts, triage.ts, queue.ts   (framework-free; reusable on a server)
-  store/       useStore.ts                          (swap these actions for API calls)
-  data/        seed.ts                              (synthetic records)
+  services/    extraction.js, triage.js, queue.js   (framework-free; reusable on a server)
+  store/       useStore.js                          (swap these actions for API calls)
+  data/        seed.js                              (synthetic records)
   features/    marketing, registration, queue, triage, departments, analytics
-  pages/  layouts/  components/  types/  utils/  styles/
+  pages/  layouts/  components/  utils/  styles/
 ```
 
 ## Photographs
