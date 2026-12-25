@@ -2,6 +2,8 @@
 
 **Prioritizing Lives, Not Arrival Times.** A frontend-only demonstration of assisted OPD intake, triage suggestions and queue management, built for HACKCRYPT 2.0.
 
+**Live demo:** https://claude-maxxing-hackcrypt.vercel.app/
+
 > Demonstration prototype. Not a medical device and not clinically validated. All patients, clinicians and figures are fictional.
 
 ## Run
